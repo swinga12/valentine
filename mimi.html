@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            border: 8px solid #ff6b8b;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        h1 {
+            color: #ff4081;
+            font-size: 3rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 0 #ffc3d5;
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            color: #ff6b8b;
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+        }
+        
+        .bear-container {
+            margin: 30px auto;
+            width: 300px;
+            height: 300px;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        
+        .bear {
+            width: 100%;
+            height: 100%;
+            background-color: #8B4513;
+            border-radius: 50% 50% 45% 45%;
+            position: relative;
+            box-shadow: inset -10px -10px 0 rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease;
+        }
+        
+        .bear-face {
+            position: absolute;
+            width: 70%;
+            height: 60%;
+            top: 20%;
+            left: 15%;
+        }
+        
+        .ears {
+            position: absolute;
+            width: 100%;
+            top: -20%;
+        }
+        
+        .ear {
+            width: 40px;
+            height: 50px;
+            background-color: #8B4513;
+            border-radius: 50%;
+            position: absolute;
+        }
+        
+        .ear-left {
+            left: 15%;
+        }
+        
+        .ear-right {
+            right: 15%;
+        }
+        
+        .eyes {
+            position: absolute;
+            width: 100%;
+            top: 30%;
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        .eye {
+            width: 40px;
+            height: 40px;
+            background-color: white;
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .pupil {
+            width: 25px;
+            height: 25px;
+            background-color: #333;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s ease;
+        }
+        
+        .eye-angry .pupil {
+            width: 20px;
+            height: 20px;
+            background-color: #ff3333;
+        }
+        
+        .mouth {
+            position: absolute;
+            width: 70px;
+            height: 30px;
+            background-color: transparent;
+            border-bottom: 8px solid #ff6666;
+            border-radius: 0 0 50% 50%;
+            bottom: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: all 0.5s ease;
+        }
+        
+        .mouth-sad {
+            border-bottom: 8px solid #6666ff;
+            border-radius: 50% 50% 0 0;
+            height: 20px;
+            bottom: 15%;
+        }
+        
+        .mouth-angry {
+            border-bottom: 8px solid #ff3333;
+            width: 100px;
+            height: 15px;
+            border-radius: 10px;
+        }
+        
+        .nose {
+            width: 30px;
+            height: 20px;
+            background-color: #333;
+            border-radius: 50%;
+            position: absolute;
+            top: 55%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .tear {
+            position: absolute;
+            width: 10px;
+            height: 20px;
+            background-color: #66aaff;
+            border-radius: 50%;
+            top: 70%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .tear-left {
+            left: 25%;
+        }
+        
+        .tear-right {
+            right: 25%;
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 20px 40px;
+            font-size: 1.8rem;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            min-width: 200px;
+        }
+        
+        #yes-btn {
+            background: linear-gradient(to right, #ff6b8b, #ff8e53);
+            color: white;
+            transform: scale(1);
+            transition: transform 0.5s ease;
+        }
+        
+        #yes-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 20px rgba(255, 107, 139, 0.4);
+        }
+        
+        #no-btn {
+            background: linear-gradient(to right, #36d1dc, #5b86e5);
+            color: white;
+        }
+        
+        #no-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(91, 134, 229, 0.4);
+        }
+        
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            color: #ff6b8b;
+            opacity: 0;
+            animation: floatUp 5s linear infinite;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .counter {
+            margin-top: 25px;
+            font-size: 1.2rem;
+            color: #ff4081;
+            font-weight: bold;
+        }
+        
+        .message {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #fff0f5;
+            border-radius: 15px;
+            border-left: 5px solid #ff6b8b;
+            font-size: 1.3rem;
+            color: #d63384;
+            display: none;
+        }
+        
+        .message.show {
+            display: block;
+            animation: fadeIn 1s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .bear-container {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .btn {
+                padding: 15px 30px;
+                font-size: 1.5rem;
+                min-width: 150px;
+            }
+            
+            .buttons-container {
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            .bear-container {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .btn {
+                padding: 12px 24px;
+                font-size: 1.3rem;
+                min-width: 130px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Will You Be My Valentine?</h1>
+        <p class="subtitle">I have a question that's been on my mind...</p>
+        
+        <div class="bear-container">
+            <div class="bear" id="bear">
+                <div class="bear-face">
+                    <div class="ears">
+                        <div class="ear ear-left"></div>
+                        <div class="ear ear-right"></div>
+                    </div>
+                    <div class="eyes">
+                        <div class="eye eye-left">
+                            <div class="pupil"></div>
+                        </div>
+                        <div class="eye eye-right">
+                            <div class="pupil"></div>
+                        </div>
+                    </div>
+                    <div class="nose"></div>
+                    <div class="mouth" id="mouth"></div>
+                    <div class="tear tear-left" id="tear-left"></div>
+                    <div class="tear tear-right" id="tear-right"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="buttons-container">
+            <button class="btn" id="yes-btn">YES!</button>
+            <button class="btn" id="no-btn">No</button>
+        </div>
+        
+        <div class="counter" id="counter">No clicked: 0 times</div>
+        
+        <div class="message" id="message">
+            <i class="fas fa-heart" style="color: #ff4081; margin-right: 10px;"></i>
+            Yay! You made the bear so happy! Happy Valentine's Day! 
+            <i class="fas fa-heart" style="color: #ff4081; margin-left: 10px;"></i>
+        </div>
+        
+        <div class="hearts" id="hearts"></div>
+    </div>
+
+    <script>
+        // Get DOM elements
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const bear = document.getElementById('bear');
+        const mouth = document.getElementById('mouth');
+        const eyes = document.querySelectorAll('.eye');
+        const pupils = document.querySelectorAll('.pupil');
+        const tearLeft = document.getElementById('tear-left');
+        const tearRight = document.getElementById('tear-right');
+        const counter = document.getElementById('counter');
+        const message = document.getElementById('message');
+        const heartsContainer = document.getElementById('hearts');
+        
+        // Initial state
+        let noClickCount = 0;
+        const noButtonTexts = [
+            "No",
+            "Are you sure?",
+            "Are you sure sure?",
+            "Are you sure sure sure?",
+            "Are you sure sure sure sure?",
+            "Are you sure sure sure sure sure?",
+            "Are you sure sure sure sure sure sure?",
+            "Are you sure sure sure sure sure sure sure?",
+            "Please? :(",
+            "I'm begging you..."
+        ];
+        
+        // Function to update the bear's emotions
+        function updateBearEmotion() {
+            // Reset bear
+            bear.style.backgroundColor = '#8B4513';
+            mouth.className = 'mouth';
+            tearLeft.style.opacity = '0';
+            tearRight.style.opacity = '0';
+            
+            // Remove angry eye class
+            eyes.forEach(eye => {
+                eye.classList.remove('eye-angry');
+            });
+            
+            // Based on click count, update bear's emotion
+            if (noClickCount >= 3 && noClickCount < 6) {
+                // Start getting sad
+                mouth.classList.add('mouth-sad');
+                tearLeft.style.opacity = '0.7';
+            } else if (noClickCount >= 6 && noClickCount < 9) {
+                // Getting angry
+                mouth.classList.add('mouth-angry');
+                eyes.forEach(eye => {
+                    eye.classList.add('eye-angry');
+                });
+                bear.style.backgroundColor = '#A0522D'; // Slightly lighter brown
+            } else if (noClickCount >= 9) {
+                // Very angry and sad
+                mouth.classList.add('mouth-angry');
+                eyes.forEach(eye => {
+                    eye.classList.add('eye-angry');
+                });
+                tearLeft.style.opacity = '0.9';
+                tearRight.style.opacity = '0.9';
+                bear.style.backgroundColor = '#CD853F'; // Even lighter brown
+                
+                // Shake the bear container
+                document.querySelector('.bear-container').style.transform = 'translateX(10px)';
+                setTimeout(() => {
+                    document.querySelector('.bear-container').style.transform = 'translateX(-10px)';
+                }, 100);
+                setTimeout(() => {
+                    document.querySelector('.bear-container').style.transform = 'translateX(0)';
+                }, 200);
+            }
+            
+            // Update counter
+            counter.textContent = `No clicked: ${noClickCount} time${noClickCount !== 1 ? 's' : ''}`;
+        }
+        
+        // Function to create floating hearts
+        function createHearts() {
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.animationDelay = `${Math.random() * 5}s`;
+                heart.style.fontSize = `${Math.random() * 20 + 20}px`;
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // No button click handler
+        noBtn.addEventListener('click', function() {
+            noClickCount++;
+            
+            // Update no button text
+            const textIndex = Math.min(noClickCount, noButtonTexts.length - 1);
+            noBtn.textContent = noButtonTexts[textIndex];
+            
+            // Make yes button bigger
+            const currentSize = parseFloat(window.getComputedStyle(yesBtn).transform.split(',')[3]) || 1;
+            const newSize = currentSize + 0.2;
+            yesBtn.style.transform = `scale(${newSize})`;
+            
+            // Update bear emotion
+            updateBearEmotion();
+            
+            // Move no button randomly to make it harder to click
+            if (noClickCount > 3) {
+                const maxX = window.innerWidth - noBtn.offsetWidth - 40;
+                const maxY = window.innerHeight - noBtn.offsetHeight - 40;
+                const randomX = Math.floor(Math.random() * maxX);
+                const randomY = Math.floor(Math.random() * maxY);
+                
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = `${randomX}px`;
+                noBtn.style.top = `${randomY}px`;
+            }
+        });
+        
+        // Yes button click handler
+        yesBtn.addEventListener('click', function() {
+            // Show success message
+            message.classList.add('show');
+            
+            // Hide the no button
+            noBtn.style.display = 'none';
+            
+            // Reset bear to happy state
+            bear.style.backgroundColor = '#8B4513';
+            mouth.className = 'mouth';
+            tearLeft.style.opacity = '0';
+            tearRight.style.opacity = '0';
+            
+            // Remove angry eye class
+            eyes.forEach(eye => {
+                eye.classList.remove('eye-angry');
+            });
+            
+            // Create floating hearts
+            createHearts();
+            
+            // Update counter text
+            counter.textContent = `You said YES after ${noClickCount} no${noClickCount !== 1 ? 's' : ''}!`;
+            
+            // Change title
+            document.querySelector('h1').textContent = "Yay! You're My Valentine!";
+            document.querySelector('.subtitle').textContent = "You've made the bear so happy! ❤️";
+            
+            // Make yes button even bigger and change color
+            yesBtn.style.transform = 'scale(2)';
+            yesBtn.style.background = 'linear-gradient(to right, #00b09b, #96c93d)';
+            yesBtn.textContent = "I LOVE YOU! ❤️";
+            
+            // Add celebration effect to bear
+            bear.style.transform = 'rotate(10deg)';
+            setTimeout(() => {
+                bear.style.transform = 'rotate(-10deg)';
+            }, 300);
+            setTimeout(() => {
+                bear.style.transform = 'rotate(0deg)';
+            }, 600);
+        });
+        
+        // Initialize the page
+        updateBearEmotion();
+    </script>
+</body>
+</html>
